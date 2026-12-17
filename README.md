@@ -1,94 +1,75 @@
-# Tushar | DevOps Engineer Portfolio
+# tushar — IT, Robotics & Automation Portfolio
 
-> Production-grade, dark-themed portfolio website for a Senior DevOps Engineer, built with **Vite + React + TypeScript + Tailwind CSS** and deployed 100% free on **GitHub Pages** via **GitHub Actions CI/CD**.
+Minimal pitch-black (`#000000`) engineering portfolio for **Tushar Kanti Acharyya**, built with **React 19 + TypeScript + Vite 6 + Tailwind CSS** and deployed automatically to **GitHub Pages** via **GitHub Actions**.
 
 [![Deploy Vite to GitHub Pages](https://github.com/Tushar-CodeSpace/Tushar-CodeSpace.github.io/actions/workflows/deploy.yml/badge.svg)](https://github.com/Tushar-CodeSpace/Tushar-CodeSpace.github.io/actions/workflows/deploy.yml)
-[![Live Site](https://img.shields.io/badge/Live_Site-Tushar--CodeSpace.github.io-0084ff?style=flat&logo=github)](https://tushar-codespace.github.io)
+[![Live Site](https://img.shields.io/badge/Live_Site-tushar--codespace.github.io-7293F3?style=flat&logo=github)](https://tushar-codespace.github.io)
 
----
+## Live Site
 
-## 🚀 Live Demo
-Visit: **[https://tushar-codespace.github.io](https://tushar-codespace.github.io)**
+**[https://tushar-codespace.github.io](https://tushar-codespace.github.io)**
 
----
+## Design & Architecture
 
-## 🌟 Features
+- **Pitch-Black Editorial Design (`#000000`)**: Built with `Be Vietnam Pro` + `JetBrains Mono`, sharp `0px` architectural geometry (`rounded-none`) across cards, buttons, and modals, `#161820` hairlines, and `#7293F3` highlights.
+- **Cursor-Spotlight Hero (`src/components/HeroSection.tsx`)**: Full-viewport hero with a radial cursor-revealed architectural grid, discipline lens filters (`All disciplines`, `IT & Cloud`, `Robotics`, `Automation`), and live node latency indicators.
+- **Engineered Systems (`src/components/ProjectsGrid.tsx`)**: Filterable showcase covering `Systems & Go`, `Robotics & PLC`, and `Cloud & DevOps`:
+  - **`geckoo`** — Always-on agentless Go monitor, `systemd` daemon, SQLite WAL, Unix socket TUI attach, and signed APT repo (with copyable installer snippet)
+  - **`rtx`** — Zero-dependency React-inspired declarative Terminal UI framework in Go (with copyable `go get` snippet)
+  - **`YANTRIK DWS-S01`** — Static Dimensioning, Weighing & Scanning robotics workstation
+  - **`Warehouse Sorter Orchestrator`** — High-speed PLC/WCS conveyor sorting platform (`10,000 units/hr`, `< 15 ms` loop)
+  - **`Action-Engine & MeshCore`** — Event-driven automation engine + distributed Go mesh networking
+  - **`OcTyn & GliTch Platforms`** — GitOps CI/CD workflows & self-hosted PaaS tooling
+- **Vision & Disciplines (`src/components/DisciplinesGrid.tsx`)**: Three-pillar overview uniting **IT & Distributed Systems**, **Robotics & Hardware Integration**, and **Control & CI/CD Automation**.
+- **Impact & Career Progression (`src/components/ExperienceSection.tsx`)**:
+  - At-a-glance metrics (`5+ yrs` Production Engineering, `10k/hr` Sorter Throughput, `< 15 ms` PLC Control Loop, `132+` Repos Automated, `99.98%` System Availability)
+  - Expandable experience timeline for **Nido Machineries Pvt Ltd** (`2024 — Present`) and **Flipkart Automation** (`2021 — 2024`)
+- **Interactive Console (`src/components/DeveloperConsole.tsx`)**: In-page CLI (`tushar@host:~$`) supporting `whoami`, `scan`, `robotics`, `geckoo`, `rtx`, `projects`, `skills`, `experience`, `contact`, and `clear`.
+- **Technical Capabilities (`src/components/TechStackSection.tsx`)**: Categorized matrix across Systems & Languages, Robotics & Industrial Control, Cloud & Orchestration, and Observability, Data & CI/CD.
+- **Modals & Command Palette (`src/components/Modals.tsx`)**: Architecture modal with signal flow diagrams, printable Resume / PDF viewer, direct contact modal, `⌘K` / `Ctrl+K` command search, and circular studio portrait with rotating `#7293F3` orbital rings (`src/App.tsx`).
 
-- **Pixel-Accurate Design**: Faithfully implements the dark industrial DevOps aesthetic from the visual mockup:
-  - Custom terminal prompt (`> Hello, I'm`, `> whoami`)
-  - 5 Stat Badges (`4+ Years`, `20+ Projects`, `132+ Repositories`, `99.9% Uptime`, `10+ Live Deployments`)
-  - 5 Core Competency Pills with glowing badges
-  - 3D Isometric DevOps Architecture Diagram with interactive node hotspots
-- **Featured Projects**:
-  - `OcTyn-DevOps-Services` (DevOps Platform)
-  - `NIDOWORKZ Deployment` (Industrial Automation / WMS / Sorter)
-  - `Central Monitoring Agent` (Python metrics & alerts)
-  - `GLiTch - DevOps as a Service` (PaaS / Server Management)
-  - Category filter tabs (`All`, `DevOps Platform`, `Industrial Automation`, `Monitoring System`, `Self Project`)
-  - Interactive deep-dive modal for each project with architectural pipelines and metrics
-- **Three-Column Highlights Section**:
-  - **Experience**: 3-stage timeline (Nido Machineries, Flipkart Automation, Nedo Automation) with expandable details
-  - **Tech Stack**: Categorized skill rows (Cloud, Containers, CI/CD, Monitoring, Databases, Languages, Others) with SVG icons and proficiency tooltips
-  - **About Me & Let's Connect**: Profile photo, bio, status badges, one-click copyable email (`tushar.codespace@gmail.com`), and social links
-- **Interactive Terminal Lab**:
-  - Playable Linux terminal (`tushar@production:~$`) supporting commands: `whoami`, `docker ps`, `kubectl get pods`, `cat resume.txt`, `uptime`, `curl health`, `skills`, `clear`
-- **Engineering Blog / Post-Mortems**:
-  - Articles on Industrial CI/CD, edge sensor telemetry, and Git migration with embedded reader modal
-- **Resume Viewer Modal**:
-  - Interactive resume preview with 1-click Print and plain text download
-- **Contact Modal**:
-  - Direct email formulation with mailto integration and copy email feedback
+## Project Structure
 
----
+```text
+├── public/assets/           # Static images (including studio portrait tushar-profile.jpg)
+├── src/
+│   ├── components/
+│   │   ├── Navbar.tsx
+│   │   ├── HeroSection.tsx
+│   │   ├── ProjectsGrid.tsx
+│   │   ├── DisciplinesGrid.tsx
+│   │   ├── ExperienceSection.tsx
+│   │   ├── DeveloperConsole.tsx
+│   │   ├── TechStackSection.tsx
+│   │   └── Modals.tsx
+│   ├── data/
+│   │   └── portfolioData.ts
+│   ├── types/
+│   │   └── index.ts
+│   ├── App.tsx
+│   ├── index.css
+│   └── main.tsx
+├── template.html
+├── tailwind.config.js
+└── vite.config.ts
+```
 
-## 🛠️ Tech Stack
-
-- **Framework**: [React 19](https://react.dev/) + [TypeScript](https://www.typescriptlang.org/)
-- **Bundler**: [Vite 6](https://vitejs.dev/)
-- **Styling**: [Tailwind CSS 3](https://tailwindcss.com/)
-- **Icons**: Crisp SVG Brand Icons & [Lucide React](https://lucide.dev/)
-- **CI/CD**: GitHub Actions (`.github/workflows/deploy.yml`)
-- **Hosting**: GitHub Pages (100% Free)
-
----
-
-## ⚡ Local Development
+## Local Development
 
 ```bash
-# 1. Install dependencies
-npm install
+# Install dependencies
+npm ci
 
-# 2. Run local development server
+# Start local dev server
 npm run dev
 
-# 3. Build production bundle into /dist
+# Type-check and build production bundle (updates dist/ and root assets/)
 npm run build
 
-# 4. Preview production build locally
+# Preview production build locally at http://localhost:4173/
 npm run preview
 ```
 
----
+## Deployment
 
-## 🚢 CI/CD & GitHub Pages Deployment
-
-The repository is configured with a fully automated CI/CD pipeline at [`.github/workflows/deploy.yml`](.github/workflows/deploy.yml).
-
-### How It Works:
-1. Whenever you `git push` to the `main` branch, GitHub Actions starts automatically.
-2. It sets up Node.js 20, runs `npm ci`, and compiles the Vite application into static HTML, CSS, and JS (`dist/`).
-3. It packages and deploys the static assets directly to **GitHub Pages**.
-
-### One-Time Setup in GitHub:
-To ensure GitHub Pages uses the GitHub Actions workflow:
-1. Go to your repository on GitHub: `https://github.com/Tushar-CodeSpace/Tushar-CodeSpace.github.io`
-2. Click **Settings** ➔ **Pages** (under Code and automation in the left sidebar).
-3. Under **Build and deployment** ➔ **Source**, select **GitHub Actions**.
-4. Push your changes:
-   ```bash
-   git add .
-   git commit -m "feat: complete devops portfolio with vite and github actions"
-   git push origin main
-   ```
-5. Your site will automatically go live at **`https://tushar-codespace.github.io/`**!
-
+Pushing to `main` triggers [`.github/workflows/deploy.yml`](.github/workflows/deploy.yml), which installs dependencies via `npm ci`, builds with Vite, and publishes to GitHub Pages.
