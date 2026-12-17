@@ -87,7 +87,7 @@ export const DeveloperConsole: React.FC = () => {
       });
     } else if (cmd === 'experience') {
       next.push({
-        text: 'Nido Machineries (Senior DevOps, 2024–Present) -> Flipkart Automation (Automation Eng, 2021–2024) -> Nedo Automation (2019–2021).',
+        text: 'Nido Machineries (Senior DevOps, 2024–Present) -> Flipkart Automation (Automation Eng, 2021–2024).',
         tone: 'info',
       });
     } else if (cmd === 'contact') {

@@ -264,23 +264,6 @@ export const EXPERIENCES: ExperienceItem[] = [
     ],
     stack: ['Sorting Robotics', 'Python', 'Linux', 'PLC Telemetry', 'Hardware Integration'],
   },
-  {
-    id: 'nedo',
-    period: '2019 — 2021',
-    role: 'Technical Support Engineer',
-    company: 'Nedo Automation',
-    location: 'India',
-    domain: 'PLC, SCADA & Control Hardware',
-    summaryPoints: [
-      'Installed, commissioned, and calibrated PLC & SCADA industrial control systems',
-      'Performed electrical loop testing, sensor alignment, and field fault diagnostics',
-    ],
-    impactMetrics: [
-      'Sustained 99.5%+ uptime across client industrial control lines',
-      'Authored operational diagnostic SOPs for field support teams',
-    ],
-    stack: ['PLC', 'SCADA', 'Industrial Sensors', 'Electrical Loops', 'Linux'],
-  },
 ];
 
 export const STACK_CATEGORIES: StackCategory[] = [
