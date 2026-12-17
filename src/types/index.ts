@@ -1,55 +1,66 @@
-export interface Project {
+export type DomainFocus = 'ALL' | 'IT' | 'ROBOTICS' | 'AUTOMATION';
+
+export type ProjectCategory = 'ALL' | 'SYSTEMS & GO' | 'ROBOTICS & PLC' | 'CLOUD & DEVOPS';
+
+export interface ProjectMetric {
+  label: string;
+  value: string;
+}
+
+export interface StarkProject {
   id: string;
+  code: string;
   title: string;
-  category: 'DevOps Platform' | 'Industrial Automation' | 'Monitoring System' | 'Self Project';
-  categoryColor: string;
-  description: string;
+  category: Exclude<ProjectCategory, 'ALL'>;
+  accent: 'cyan' | 'amber' | 'emerald' | 'sky';
+  summary: string;
   fullDescription: string;
-  image: string;
   tags: string[];
   features: string[];
-  architecture?: string[];
-  metrics?: { label: string; value: string }[];
-  githubUrl?: string;
-  liveUrl?: string;
+  pipeline: string[];
+  metrics: ProjectMetric[];
+  githubUrl: string;
+  liveCommand?: string;
   featured: boolean;
 }
 
-export interface Experience {
+export interface TriadPillar {
+  id: Exclude<DomainFocus, 'ALL'>;
+  code: string;
+  title: string;
+  subtitle: string;
+  accent: 'cyan' | 'amber' | 'emerald';
+  description: string;
+  capabilities: string[];
+  telemetryLabel: string;
+  telemetryValue: string;
+}
+
+export interface ServiceRecord {
   id: string;
+  code: string;
   period: string;
   role: string;
   company: string;
-  companyLogoType: 'nido' | 'flipkart' | 'nedo';
-  bullets: string[];
-  expandedDetails?: string[];
-  technologies: string[];
   location: string;
+  focusTag: string;
+  bullets: string[];
+  highlights: string[];
+  stack: string[];
 }
 
-export interface TechItem {
-  name: string;
-  icon: string;
-  level?: string;
+export interface ArsenalGroup {
+  sector: string;
+  code: string;
+  accent: 'cyan' | 'amber' | 'emerald';
+  items: { name: string; tier: 'CORE' | 'ACTIVE' | 'DEPLOYED' }[];
 }
 
-export interface TechCategory {
-  category: string;
-  skills: TechItem[];
+export interface DiagnosticTarget {
+  node: string;
+  domain: string;
+  protocol: string;
+  latency: string;
+  status: 'ONLINE' | 'NOMINAL' | 'SECURED';
+  detail: string;
 }
-
-export interface StatItem {
-  value: string;
-  label: string;
-}
-
-export interface BlogPost {
-  id: string;
-  title: string;
-  date: string;
-  readTime: string;
-  excerpt: string;
-  tags: string[];
-  slug: string;
-}
-

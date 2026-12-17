@@ -2,47 +2,49 @@
 export default {
   content: [
     "./index.html",
+    "./template.html",
     "./src/**/*.{js,ts,jsx,tsx}",
   ],
   darkMode: 'class',
   theme: {
     extend: {
       colors: {
-        devDark: {
-          950: '#060a14',
-          900: '#080d1b',
-          850: '#0c1326',
-          800: '#111b33',
-          700: '#1c294a',
-          600: '#283b66',
-        },
-        devBlue: {
-          500: '#0084ff',
-          400: '#38bdf8',
-          600: '#0284c7',
+        stark: {
+          void: '#02060d',
+          panel: '#050d1a',
+          surface: '#091526',
+          line: '#0e2a47',
+          cyan: '#00e5ff',
+          sky: '#38bdf8',
+          amber: '#f59e0b',
+          gold: '#fbbf24',
+          emerald: '#10b981',
+          crimson: '#f43f5e',
         },
       },
       fontFamily: {
-        mono: ['JetBrains Mono', 'Fira Code', 'Courier New', 'monospace'],
+        hud: ['Orbitron', 'Rajdhani', 'sans-serif'],
+        tech: ['Rajdhani', 'Inter', 'sans-serif'],
+        mono: ['JetBrains Mono', 'Fira Code', 'monospace'],
         sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
       },
-      boxShadow: {
-        'glow-sm': '0 0 15px -3px rgba(0, 132, 255, 0.25)',
-        'glow-md': '0 0 25px -5px rgba(0, 132, 255, 0.35)',
-        'glow-green': '0 0 15px -3px rgba(16, 185, 129, 0.3)',
-      },
       animation: {
-        'pulse-slow': 'pulse 3s cubic-bezier(0.4, 0, 0.6, 1) infinite',
-        'float': 'float 6s ease-in-out infinite',
+        'spin-slow': 'spin 28s linear infinite',
+        'spin-reverse': 'spin-rev 20s linear infinite',
+        'pulse-hud': 'pulse 3.2s cubic-bezier(0.4, 0, 0.6, 1) infinite',
+        'scan': 'scan 6s linear infinite',
       },
       keyframes: {
-        float: {
-          '0%, 100%': { transform: 'translateY(0px)' },
-          '50%': { transform: 'translateY(-6px)' },
-        }
-      }
+        'spin-rev': {
+          from: { transform: 'rotate(360deg)' },
+          to: { transform: 'rotate(0deg)' },
+        },
+        scan: {
+          '0%': { transform: 'translateY(-100%)' },
+          '100%': { transform: 'translateY(1000%)' },
+        },
+      },
     },
   },
   plugins: [],
 }
-
