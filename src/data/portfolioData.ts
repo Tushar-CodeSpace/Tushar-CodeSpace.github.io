@@ -21,7 +21,7 @@ export const PROFILE = {
   linkedin: 'https://linkedin.com/in/tushar-acharyya',
   aptRepo: 'https://tushar-codespace.github.io/geckoo',
   metrics: [
-    { value: '4+ yrs', label: 'Production Engineering' },
+    { value: '5+ yrs', label: 'Production Engineering' },
     { value: '10k/hr', label: 'Sorter Throughput' },
     { value: '< 15 ms', label: 'PLC Control Loop' },
     { value: '132+', label: 'Repos Automated' },

@@ -46,7 +46,7 @@ export const DeveloperConsole: React.FC = () => {
       });
     } else if (cmd === 'whoami' || cmd === 'about') {
       next.push({
-        text: `${PROFILE.name} — ${PROFILE.role} (${PROFILE.location}). 4+ years across IT infrastructure, warehouse robotics, and industrial automation.`,
+        text: `${PROFILE.name} — ${PROFILE.role} (${PROFILE.location}). 5+ years across IT infrastructure, warehouse robotics, and industrial automation.`,
         tone: 'ok',
       });
     } else if (cmd === 'scan') {
