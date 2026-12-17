@@ -1,72 +1,28 @@
-import { useCallback, useEffect, useMemo, useState } from 'react';
-import { ExternalLink, FileText, Mail, MapPin, Radio } from 'lucide-react';
-import { HudNavbar } from './components/HudNavbar';
-import { HeroHud } from './components/HeroHud';
-import { TriadMatrix } from './components/TriadMatrix';
-import { MissionProjects } from './components/MissionProjects';
-import { JarvisTerminal } from './components/JarvisTerminal';
-import { ServiceTimeline } from './components/ServiceTimeline';
-import { TechArsenal } from './components/TechArsenal';
+import { useEffect, useMemo, useState } from 'react';
+import { ArrowRight, ExternalLink, FileText, Mail } from 'lucide-react';
+import { Navbar } from './components/Navbar';
+import { HeroSection } from './components/HeroSection';
+import { ProjectsGrid } from './components/ProjectsGrid';
+import { DisciplinesGrid } from './components/DisciplinesGrid';
+import { ExperienceSection } from './components/ExperienceSection';
+import { DeveloperConsole } from './components/DeveloperConsole';
+import { TechStackSection } from './components/TechStackSection';
 import {
-  CommandPaletteModal,
-  ContactUplinkModal,
-  DossierModal,
+  CommandMenu,
+  ContactModal,
   PaletteAction,
-  ProjectInspectorModal,
+  ProjectModal,
+  ResumeModal,
 } from './components/Modals';
-import { ARCHITECT_PROFILE, PROJECTS } from './data/starkData';
-import { DomainFocus, StarkProject } from './types';
-import { playStarkChime, speakJarvisBrief } from './utils/jarvisAudio';
+import { PROFILE, PROJECTS } from './data/portfolioData';
+import { DomainFocus, ProjectItem } from './types';
 
 export default function App() {
   const [focus, setFocus] = useState<DomainFocus>('ALL');
-  const [overdrive, setOverdrive] = useState<boolean>(false);
-  const [voiceActive, setVoiceActive] = useState<boolean>(false);
-  const [toast, setToast] = useState<string | null>(null);
-
-  const [selectedProject, setSelectedProject] = useState<StarkProject | null>(null);
-  const [dossierOpen, setDossierOpen] = useState<boolean>(false);
+  const [selectedProject, setSelectedProject] = useState<ProjectItem | null>(null);
+  const [resumeOpen, setResumeOpen] = useState<boolean>(false);
   const [contactOpen, setContactOpen] = useState<boolean>(false);
   const [paletteOpen, setPaletteOpen] = useState<boolean>(false);
-
-  const showToast = useCallback((msg: string) => {
-    setToast(msg);
-  }, []);
-
-  useEffect(() => {
-    if (!toast) return;
-    const id = setTimeout(() => setToast(null), 2800);
-    return () => clearTimeout(id);
-  }, [toast]);
-
-  const toggleOverdrive = useCallback(() => {
-    setOverdrive((prev) => {
-      const next = !prev;
-      playStarkChime(next ? 'overdrive' : 'ack');
-      showToast(next ? 'ARC CORE: OVERDRIVE ENGAGED' : 'ARC CORE: NOMINAL OUTPUT');
-      return next;
-    });
-  }, [showToast]);
-
-  const handlePulseReactor = useCallback(() => {
-    playStarkChime('scan');
-    showToast('J.A.R.V.I.S.: Diagnostics nominal across IT, Robotics & PLC telemetry.');
-  }, [showToast]);
-
-  const handleSpeakBrief = useCallback(() => {
-    playStarkChime('ack');
-    const summary =
-      'Good evening. You are viewing Tushar Kanti Acharyya — Stark Labs Command Interface. ' +
-      'All subsystems across Linux and Go engineering, warehouse robotics, and industrial PLC automation are synchronized at 99.98 percent availability.';
-    const spoken = speakJarvisBrief(summary);
-    setVoiceActive(true);
-    showToast(
-      spoken
-        ? 'J.A.R.V.I.S.: Voice briefing active'
-        : 'J.A.R.V.I.S.: Visual briefing synced (speech unavailable in browser)'
-    );
-    setTimeout(() => setVoiceActive(false), 6000);
-  }, [showToast]);
 
   useEffect(() => {
     const onKeyDown = (e: KeyboardEvent) => {
@@ -76,7 +32,7 @@ export default function App() {
       } else if (e.key === 'Escape') {
         setPaletteOpen(false);
         setSelectedProject(null);
-        setDossierOpen(false);
+        setResumeOpen(false);
         setContactOpen(false);
       }
     };
@@ -86,164 +42,200 @@ export default function App() {
 
   const paletteActions = useMemo<PaletteAction[]>(
     () => [
-      { id: 'focus-all', label: 'Focus: All Subsystems (IT + Robotics + Automation)', hint: 'MODE', run: () => setFocus('ALL') },
-      { id: 'focus-it', label: 'Focus: IT & Distributed Systems', hint: 'MODE', run: () => setFocus('IT') },
-      { id: 'focus-rob', label: 'Focus: Robotics & Hardware Control', hint: 'MODE', run: () => setFocus('ROBOTICS') },
-      { id: 'focus-auto', label: 'Focus: PLC & CI/CD Automation', hint: 'MODE', run: () => setFocus('AUTOMATION') },
-      { id: 'overdrive', label: overdrive ? 'Deactivate Arc Reactor Overdrive' : 'Engage Arc Reactor Overdrive', hint: 'POWER', run: toggleOverdrive },
-      { id: 'voice', label: 'Play J.A.R.V.I.S. Status Briefing', hint: 'AUDIO', run: handleSpeakBrief },
-      { id: 'inspect-geckoo', label: 'Inspect Project: geckoo NOC Daemon', hint: 'PROJECT', run: () => setSelectedProject(PROJECTS[0]) },
-      { id: 'inspect-rtx', label: 'Inspect Project: rtx Go TUI Framework', hint: 'PROJECT', run: () => setSelectedProject(PROJECTS[1]) },
-      { id: 'inspect-dws', label: 'Inspect Project: YANTRIK DWS-S01 Robotics', hint: 'PROJECT', run: () => setSelectedProject(PROJECTS[2]) },
-      { id: 'jump-jarvis', label: 'Jump to J.A.R.V.I.S. Command Console', hint: '#jarvis', run: () => document.getElementById('jarvis')?.scrollIntoView({ behavior: 'smooth' }) },
-      { id: 'open-dossier', label: 'Open Verified Architect Dossier / Resume', hint: 'PDF', run: () => setDossierOpen(true) },
-      { id: 'open-uplink', label: 'Open Encrypted Contact Uplink', hint: 'MAIL', run: () => setContactOpen(true) },
+      { id: 'focus-all', label: 'Filter: All disciplines', hint: 'Lens', run: () => setFocus('ALL') },
+      { id: 'focus-it', label: 'Filter: IT & Cloud Systems', hint: 'Lens', run: () => setFocus('IT') },
+      { id: 'focus-rob', label: 'Filter: Robotics & Hardware', hint: 'Lens', run: () => setFocus('ROBOTICS') },
+      { id: 'focus-auto', label: 'Filter: PLC & CI/CD Automation', hint: 'Lens', run: () => setFocus('AUTOMATION') },
+      { id: 'proj-geckoo', label: 'Inspect: geckoo Monitoring Daemon', hint: 'System', run: () => setSelectedProject(PROJECTS[0]) },
+      { id: 'proj-rtx', label: 'Inspect: rtx Go TUI Framework', hint: 'System', run: () => setSelectedProject(PROJECTS[1]) },
+      { id: 'proj-dws', label: 'Inspect: YANTRIK DWS-S01 Robotics', hint: 'System', run: () => setSelectedProject(PROJECTS[2]) },
+      { id: 'jump-console', label: 'Jump to Interactive Console', hint: '#console', run: () => document.getElementById('console')?.scrollIntoView({ behavior: 'smooth' }) },
+      { id: 'open-resume', label: 'Open Resume / Printable PDF', hint: 'CV', run: () => setResumeOpen(true) },
+      { id: 'open-contact', label: 'Send a Direct Message', hint: 'Email', run: () => setContactOpen(true) },
     ],
-    [overdrive, toggleOverdrive, handleSpeakBrief]
+    []
   );
 
   return (
-    <div className="min-h-screen bg-stark-void text-slate-100 relative overflow-x-hidden">
-      {/* Background HUD Grid & Subtle Scanlines */}
-      <div className="fixed inset-0 hud-grid pointer-events-none z-0" />
-      <div className="fixed inset-0 hud-scanlines pointer-events-none z-0 opacity-60" />
+    <div className="min-h-screen bg-black text-white relative overflow-x-hidden">
+      <Navbar
+        onOpenPalette={() => setPaletteOpen(true)}
+        onOpenResume={() => setResumeOpen(true)}
+      />
 
-      <div className="relative z-10">
-        <HudNavbar
-          overdrive={overdrive}
-          onToggleOverdrive={toggleOverdrive}
-          onSpeakBrief={handleSpeakBrief}
-          voiceActive={voiceActive}
-          onOpenPalette={() => setPaletteOpen(true)}
-          onOpenResume={() => setDossierOpen(true)}
+      <main>
+        <HeroSection
+          focus={focus}
+          onChangeFocus={setFocus}
+          onOpenContact={() => setContactOpen(true)}
         />
 
-        {/* HUD Toast */}
-        {toast && (
-          <div className="fixed bottom-5 right-5 z-50 px-4 py-2.5 rounded-xl hud-panel border border-cyan-400/60 font-mono text-xs text-cyan-200 shadow-2xl flex items-center gap-2 no-print">
-            <Radio className="w-4 h-4 text-cyan-300 animate-pulse" />
-            <span>{toast}</span>
-          </div>
-        )}
+        <ProjectsGrid onSelectProject={setSelectedProject} />
 
-        <main>
-          <HeroHud
-            focus={focus}
-            onChangeFocus={setFocus}
-            overdrive={overdrive}
-            onPulseReactor={handlePulseReactor}
-            onOpenContact={() => setContactOpen(true)}
-          />
+        <DisciplinesGrid focus={focus} onSelectFocus={setFocus} />
 
-          <TriadMatrix focus={focus} onSelectFocus={setFocus} />
+        <ExperienceSection />
 
-          <MissionProjects onSelectProject={setSelectedProject} />
+        <DeveloperConsole />
 
-          <JarvisTerminal
-            overdrive={overdrive}
-            onTriggerOverdrive={toggleOverdrive}
-            onSpeakBrief={handleSpeakBrief}
-          />
+        <TechStackSection />
 
-          <ServiceTimeline />
+        {/* Eternal-style Editorial Contact & Multi-column Pitch Black Footer */}
+        <section id="contact" className="py-24 lg:py-32 bg-black border-b border-[#161820]">
+          <div className="max-w-[1280px] mx-auto px-6 sm:px-10">
+            <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+              <div className="lg:col-span-8 space-y-6">
+                <div className="text-xs font-mono uppercase tracking-widest text-[#7293F3]">
+                  Get in touch
+                </div>
+                <h2 className="text-4xl sm:text-5xl font-extralight tracking-tight text-white leading-tight">
+                  Let&apos;s build resilient <span className="font-semibold">infrastructure</span> &amp;{' '}
+                  <span className="font-semibold">automation</span>.
+                </h2>
+                <p className="text-base font-light text-zinc-400 max-w-2xl leading-relaxed">
+                  {PROFILE.location} • Open to DevOps, Platform Engineering, and Robotics Automation roles.
+                </p>
 
-          <TechArsenal />
+                <div className="flex flex-wrap gap-3 pt-2">
+                  <button
+                    onClick={() => setContactOpen(true)}
+                    className="px-7 py-3.5 rounded-none bg-white hover:bg-zinc-200 text-black text-sm font-medium inline-flex items-center gap-2 transition-colors cursor-pointer"
+                  >
+                    <Mail className="w-4 h-4" />
+                    <span>Send a message</span>
+                    <ArrowRight className="w-4 h-4" />
+                  </button>
 
-          {/* Uplink & Profile Footer Section */}
-          <section id="uplink" className="py-20">
-            <div className="max-w-7xl mx-auto px-4 sm:px-6">
-              <div className="hud-panel rounded-2xl p-6 sm:p-10 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
-                <div className="lg:col-span-3 flex justify-center lg:justify-start">
-                  <div className="relative p-1.5 rounded-2xl border border-cyan-400/50 bg-stark-void shadow-[0_0_28px_rgba(0,229,255,0.2)]">
+                  <button
+                    onClick={() => setResumeOpen(true)}
+                    className="px-6 py-3.5 rounded-none border border-[#232734] bg-[#07080b] hover:border-[#7293F3] text-white text-sm font-light inline-flex items-center gap-2 transition-colors cursor-pointer"
+                  >
+                    <FileText className="w-4 h-4" />
+                    <span>Resume</span>
+                  </button>
+                </div>
+              </div>
+
+              <div className="lg:col-span-4 flex justify-center lg:justify-end">
+                <div className="relative w-56 h-56 sm:w-64 sm:h-64 flex items-center justify-center group">
+                  {/* Subtle atmospheric bluish glow behind circular frame */}
+                  <div className="absolute inset-2 rounded-full bg-[radial-gradient(circle,rgba(114,147,243,0.22)_0%,transparent_70%)] blur-xl opacity-75 group-hover:opacity-100 transition-opacity duration-500 pointer-events-none" />
+
+                  {/* Outer counter-rotating hairline precision arc */}
+                  <svg
+                    viewBox="0 0 240 240"
+                    className="absolute inset-0 w-full h-full portrait-outer-arc pointer-events-none"
+                    aria-hidden="true"
+                  >
+                    <defs>
+                      <linearGradient id="orbitBlueGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                        <stop offset="0%" stopColor="#7293F3" stopOpacity="0.95" />
+                        <stop offset="55%" stopColor="#93C5FD" stopOpacity="0.45" />
+                        <stop offset="100%" stopColor="#7293F3" stopOpacity="0" />
+                      </linearGradient>
+                    </defs>
+                    <circle
+                      cx="120"
+                      cy="120"
+                      r="116"
+                      fill="none"
+                      stroke="rgba(255,255,255,0.06)"
+                      strokeWidth="1"
+                    />
+                    <circle
+                      cx="120"
+                      cy="120"
+                      r="116"
+                      fill="none"
+                      stroke="url(#orbitBlueGrad)"
+                      strokeWidth="1.5"
+                      strokeLinecap="round"
+                      strokeDasharray="135 595"
+                    />
+                  </svg>
+
+                  {/* Primary smooth clockwise rotating bluish light ring */}
+                  <div className="absolute inset-[10px] rounded-full p-[2px] portrait-blue-sweep pointer-events-none shadow-[0_0_28px_-6px_rgba(114,147,243,0.45)]">
+                    <div className="w-full h-full rounded-full bg-black" />
+                  </div>
+
+                  {/* Crisp pitch-black circular inset & static studio portrait */}
+                  <div className="relative z-10 w-[calc(100%-30px)] h-[calc(100%-30px)] rounded-full p-[3px] bg-black ring-1 ring-white/10 overflow-hidden">
                     <img
                       src="./assets/tushar-profile.jpg"
-                      alt={ARCHITECT_PROFILE.fullName}
-                      className="w-40 h-40 sm:w-44 sm:h-44 object-cover rounded-xl"
+                      alt={PROFILE.name}
+                      className="w-full h-full object-cover rounded-full transition-transform duration-500 group-hover:scale-[1.03]"
                       onError={(e) => {
                         (e.currentTarget as HTMLImageElement).style.display = 'none';
                       }}
                     />
-                    <div className="mt-2 text-center font-mono text-[10px] text-cyan-300 tracking-widest">
-                      ID // TUSHAR-CS
-                    </div>
-                  </div>
-                </div>
-
-                <div className="lg:col-span-9 space-y-4">
-                  <div className="font-mono text-xs tracking-[0.22em] text-cyan-400 uppercase">
-                    // ESTABLISH DIRECT UPLINK
-                  </div>
-                  <h2 className="font-hud text-2xl sm:text-3xl font-bold text-white">
-                    READY TO ARCHITECT YOUR NEXT SYSTEM
-                  </h2>
-                  <p className="text-slate-300 text-sm sm:text-base max-w-2xl leading-relaxed">
-                    Whether it&apos;s autonomous warehouse robotics, zero-CGO Go telemetry tooling, or hardened cloud
-                    Kubernetes automation—let&apos;s engineer systems that feel one step ahead.
-                  </p>
-
-                  <div className="flex flex-wrap items-center gap-4 pt-1 font-mono text-xs text-slate-300">
-                    <span className="inline-flex items-center gap-1.5 text-cyan-300">
-                      <MapPin className="w-4 h-4" />
-                      {ARCHITECT_PROFILE.location}
-                    </span>
-                    <a
-                      href={`mailto:${ARCHITECT_PROFILE.email}`}
-                      className="inline-flex items-center gap-1.5 hover:text-cyan-300 transition-colors"
-                    >
-                      <Mail className="w-4 h-4 text-cyan-400" />
-                      {ARCHITECT_PROFILE.email}
-                    </a>
-                  </div>
-
-                  <div className="flex flex-wrap gap-3 pt-2">
-                    <button
-                      onClick={() => setContactOpen(true)}
-                      className="hud-chamfer px-5 py-2.5 bg-cyan-500 hover:bg-cyan-400 text-slate-950 font-hud text-xs font-bold tracking-wider inline-flex items-center gap-2 cursor-pointer"
-                    >
-                      <Mail className="w-4 h-4" />
-                      <span>SEND TRANSMISSION</span>
-                    </button>
-                    <button
-                      onClick={() => setDossierOpen(true)}
-                      className="px-4 py-2.5 rounded border border-cyan-500/35 bg-stark-void hover:border-cyan-400 text-cyan-200 font-mono text-xs font-semibold inline-flex items-center gap-2 cursor-pointer"
-                    >
-                      <FileText className="w-4 h-4" />
-                      <span>OPEN DOSSIER</span>
-                    </button>
-                    <a
-                      href={ARCHITECT_PROFILE.github}
-                      target="_blank"
-                      rel="noreferrer"
-                      className="px-4 py-2.5 rounded border border-slate-700 bg-stark-void hover:border-cyan-400/60 text-slate-200 font-mono text-xs inline-flex items-center gap-1.5"
-                    >
-                      <span>GITHUB</span>
-                      <ExternalLink className="w-3.5 h-3.5" />
-                    </a>
-                    <a
-                      href={ARCHITECT_PROFILE.aptUrl}
-                      target="_blank"
-                      rel="noreferrer"
-                      className="px-4 py-2.5 rounded border border-emerald-500/35 bg-emerald-950/20 hover:border-emerald-400 text-emerald-300 font-mono text-xs inline-flex items-center gap-1.5"
-                    >
-                      <span>GECKOO APT REPO</span>
-                      <ExternalLink className="w-3.5 h-3.5" />
-                    </a>
                   </div>
                 </div>
               </div>
             </div>
-          </section>
-        </main>
+          </div>
+        </section>
+      </main>
 
-        <footer className="border-t border-cyan-500/15 py-6 text-center font-mono text-[11px] text-slate-500 no-print">
-          STARK-HUD PORTFOLIO // ENGINEERED BY {ARCHITECT_PROFILE.fullName.toUpperCase()} • IT + ROBOTICS + AUTOMATION
-        </footer>
-      </div>
+      <footer className="bg-black py-16 no-print">
+        <div className="max-w-[1280px] mx-auto px-6 sm:px-10">
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-10 pb-12 border-b border-[#161820]">
+            <div className="space-y-3">
+              <div className="inline-flex items-center gap-2">
+                <span className="text-2xl font-semibold tracking-tight text-white">tushar</span>
+                <span className="w-1.5 h-1.5 rounded-full bg-[#7293F3]" />
+              </div>
+              <p className="text-xs font-light text-zinc-500 leading-relaxed">
+                {PROFILE.role} • {PROFILE.location}
+              </p>
+            </div>
 
-      <ProjectInspectorModal project={selectedProject} onClose={() => setSelectedProject(null)} />
-      <DossierModal open={dossierOpen} onClose={() => setDossierOpen(false)} />
-      <ContactUplinkModal open={contactOpen} onClose={() => setContactOpen(false)} />
-      <CommandPaletteModal open={paletteOpen} actions={paletteActions} onClose={() => setPaletteOpen(false)} />
+            <div className="space-y-3 text-sm font-light">
+              <div className="text-xs font-medium text-white uppercase tracking-wider">Systems</div>
+              <div className="flex flex-col gap-2 text-zinc-400">
+                <a href="https://github.com/Tushar-CodeSpace/geckoo" target="_blank" rel="noreferrer" className="hover:text-white">geckoo</a>
+                <a href="https://github.com/Tushar-CodeSpace/rtx" target="_blank" rel="noreferrer" className="hover:text-white">rtx</a>
+                <a href="https://github.com/Tushar-CodeSpace/yantrik-dws" target="_blank" rel="noreferrer" className="hover:text-white">YANTRIK DWS-S01</a>
+              </div>
+            </div>
+
+            <div className="space-y-3 text-sm font-light">
+              <div className="text-xs font-medium text-white uppercase tracking-wider">Navigate</div>
+              <div className="flex flex-col gap-2 text-zinc-400">
+                <a href="#systems" className="hover:text-white">Engineered Systems</a>
+                <a href="#vision" className="hover:text-white">Vision &amp; Disciplines</a>
+                <a href="#experience" className="hover:text-white">Experience</a>
+                <a href="#console" className="hover:text-white">Interactive Console</a>
+              </div>
+            </div>
+
+            <div className="space-y-3 text-sm font-light">
+              <div className="text-xs font-medium text-white uppercase tracking-wider">Connect</div>
+              <div className="flex flex-col gap-2 text-zinc-400">
+                <a href={PROFILE.github} target="_blank" rel="noreferrer" className="hover:text-white inline-flex items-center gap-1">
+                  <span>GitHub</span>
+                  <ExternalLink className="w-3 h-3" />
+                </a>
+                <a href={PROFILE.aptRepo} target="_blank" rel="noreferrer" className="hover:text-white inline-flex items-center gap-1">
+                  <span>geckoo APT Repo</span>
+                  <ExternalLink className="w-3 h-3" />
+                </a>
+                <a href={`mailto:${PROFILE.email}`} className="hover:text-white">{PROFILE.email}</a>
+              </div>
+            </div>
+          </div>
+
+          <div className="pt-8 flex flex-col sm:flex-row justify-between gap-4 text-xs font-light text-zinc-600">
+            <span>© 2026 {PROFILE.name}</span>
+            <span>IT • Robotics • Automation</span>
+          </div>
+        </div>
+      </footer>
+
+      <ProjectModal project={selectedProject} onClose={() => setSelectedProject(null)} />
+      <ResumeModal open={resumeOpen} onClose={() => setResumeOpen(false)} />
+      <ContactModal open={contactOpen} onClose={() => setContactOpen(false)} />
+      <CommandMenu open={paletteOpen} actions={paletteActions} onClose={() => setPaletteOpen(false)} />
     </div>
   );
 }

@@ -1,66 +1,62 @@
 export type DomainFocus = 'ALL' | 'IT' | 'ROBOTICS' | 'AUTOMATION';
 
-export type ProjectCategory = 'ALL' | 'SYSTEMS & GO' | 'ROBOTICS & PLC' | 'CLOUD & DEVOPS';
+export type ProjectCategory = 'ALL' | 'Systems & Go' | 'Robotics & PLC' | 'Cloud & DevOps';
 
 export interface ProjectMetric {
   label: string;
   value: string;
 }
 
-export interface StarkProject {
+export interface ProjectItem {
   id: string;
-  code: string;
   title: string;
   category: Exclude<ProjectCategory, 'ALL'>;
-  accent: 'cyan' | 'amber' | 'emerald' | 'sky';
+  accent: 'sky' | 'amber' | 'emerald' | 'indigo';
   summary: string;
   fullDescription: string;
   tags: string[];
   features: string[];
-  pipeline: string[];
+  architecture: string[];
   metrics: ProjectMetric[];
   githubUrl: string;
-  liveCommand?: string;
-  featured: boolean;
+  installCommand?: string;
 }
 
-export interface TriadPillar {
+export interface DisciplineItem {
   id: Exclude<DomainFocus, 'ALL'>;
-  code: string;
+  number: string;
   title: string;
   subtitle: string;
-  accent: 'cyan' | 'amber' | 'emerald';
   description: string;
-  capabilities: string[];
-  telemetryLabel: string;
-  telemetryValue: string;
+  highlights: string[];
+  metricLabel: string;
+  metricValue: string;
 }
 
-export interface ServiceRecord {
+export interface ExperienceItem {
   id: string;
-  code: string;
   period: string;
   role: string;
   company: string;
   location: string;
-  focusTag: string;
-  bullets: string[];
-  highlights: string[];
+  domain: string;
+  summaryPoints: string[];
+  impactMetrics: string[];
   stack: string[];
 }
 
-export interface ArsenalGroup {
-  sector: string;
-  code: string;
-  accent: 'cyan' | 'amber' | 'emerald';
-  items: { name: string; tier: 'CORE' | 'ACTIVE' | 'DEPLOYED' }[];
+export interface StackCategory {
+  title: string;
+  subtitle: string;
+  items: { name: string; level: 'Core' | 'Production' | 'Proficient' }[];
 }
 
-export interface DiagnosticTarget {
-  node: string;
-  domain: string;
+export interface TelemetryNode {
+  id: string;
+  layer: Exclude<DomainFocus, 'ALL'>;
+  name: string;
   protocol: string;
-  latency: string;
-  status: 'ONLINE' | 'NOMINAL' | 'SECURED';
-  detail: string;
+  latencyMs: number;
+  status: string;
+  note: string;
 }
