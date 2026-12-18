@@ -47,8 +47,9 @@ export default function App() {
       { id: 'focus-rob', label: 'Filter: Robotics & Hardware', hint: 'Lens', run: () => setFocus('ROBOTICS') },
       { id: 'focus-auto', label: 'Filter: PLC & CI/CD Automation', hint: 'Lens', run: () => setFocus('AUTOMATION') },
       { id: 'proj-geckoo', label: 'Inspect: geckoo Monitoring Daemon', hint: 'System', run: () => setSelectedProject(PROJECTS[0]) },
-      { id: 'proj-rtx', label: 'Inspect: rtx Go TUI Framework', hint: 'System', run: () => setSelectedProject(PROJECTS[1]) },
-      { id: 'proj-dws', label: 'Inspect: YANTRIK DWS-S01 Robotics', hint: 'System', run: () => setSelectedProject(PROJECTS[2]) },
+      { id: 'proj-rpm2', label: 'Inspect: rpm2 Rust Process Manager', hint: 'System', run: () => setSelectedProject(PROJECTS[1]) },
+      { id: 'proj-rtx', label: 'Inspect: rtx Go TUI Framework', hint: 'System', run: () => setSelectedProject(PROJECTS[2]) },
+      { id: 'proj-dws', label: 'Inspect: YANTRIK DWS-S01 Robotics', hint: 'System', run: () => setSelectedProject(PROJECTS[3]) },
       { id: 'jump-console', label: 'Jump to Interactive Console', hint: '#console', run: () => document.getElementById('console')?.scrollIntoView({ behavior: 'smooth' }) },
       { id: 'open-resume', label: 'Open Resume / Printable PDF', hint: 'CV', run: () => setResumeOpen(true) },
       { id: 'open-contact', label: 'Send a Direct Message', hint: 'Email', run: () => setContactOpen(true) },
@@ -194,6 +195,7 @@ export default function App() {
               <div className="text-xs font-medium text-white uppercase tracking-wider">Systems</div>
               <div className="flex flex-col gap-2 text-zinc-400">
                 <a href="https://github.com/Tushar-CodeSpace/geckoo" target="_blank" rel="noreferrer" className="hover:text-white">geckoo</a>
+                <a href="https://github.com/Tushar-CodeSpace/rpm2" target="_blank" rel="noreferrer" className="hover:text-white">rpm2</a>
                 <a href="https://github.com/Tushar-CodeSpace/rtx" target="_blank" rel="noreferrer" className="hover:text-white">rtx</a>
                 <a href="https://github.com/Tushar-CodeSpace/yantrik-dws" target="_blank" rel="noreferrer" className="hover:text-white">YANTRIK DWS-S01</a>
               </div>
@@ -218,6 +220,10 @@ export default function App() {
                 </a>
                 <a href={PROFILE.aptRepo} target="_blank" rel="noreferrer" className="hover:text-white inline-flex items-center gap-1">
                   <span>geckoo APT Repo</span>
+                  <ExternalLink className="w-3 h-3" />
+                </a>
+                <a href="https://tushar-codespace.github.io/rpm2" target="_blank" rel="noreferrer" className="hover:text-white inline-flex items-center gap-1">
+                  <span>rpm2 APT Repo</span>
                   <ExternalLink className="w-3 h-3" />
                 </a>
                 <a href={`mailto:${PROFILE.email}`} className="hover:text-white">{PROFILE.email}</a>

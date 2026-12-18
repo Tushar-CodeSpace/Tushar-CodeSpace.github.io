@@ -7,7 +7,7 @@ interface ProjectsGridProps {
   onSelectProject: (p: ProjectItem) => void;
 }
 
-const CATEGORIES: ProjectCategory[] = ['ALL', 'Systems & Go', 'Robotics & PLC', 'Cloud & DevOps'];
+const CATEGORIES: ProjectCategory[] = ['ALL', 'Systems & Native', 'Robotics & PLC', 'Cloud & DevOps'];
 
 export const ProjectsGrid: React.FC<ProjectsGridProps> = ({ onSelectProject }) => {
   const [category, setCategory] = useState<ProjectCategory>('ALL');
@@ -33,8 +33,8 @@ export const ProjectsGrid: React.FC<ProjectsGridProps> = ({ onSelectProject }) =
 
           <div className="space-y-4 max-w-xl">
             <p className="text-base font-light text-zinc-400 leading-relaxed">
-              Independent platforms and tools built across compiled Go systems, automated warehouse
-              robotics, and cloud infrastructure.
+              Independent platforms and tools built across compiled Rust and Go systems, automated
+              warehouse robotics, and cloud infrastructure.
             </p>
             <div className="flex flex-wrap gap-2">
               {CATEGORIES.map((cat) => {

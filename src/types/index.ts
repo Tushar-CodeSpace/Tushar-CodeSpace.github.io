@@ -1,6 +1,6 @@
 export type DomainFocus = 'ALL' | 'IT' | 'ROBOTICS' | 'AUTOMATION';
 
-export type ProjectCategory = 'ALL' | 'Systems & Go' | 'Robotics & PLC' | 'Cloud & DevOps';
+export type ProjectCategory = 'ALL' | 'Systems & Native' | 'Robotics & PLC' | 'Cloud & DevOps';
 
 export interface ProjectMetric {
   label: string;

@@ -38,13 +38,13 @@ export const DISCIPLINES: DisciplineItem[] = [
     description:
       'Building lightweight, dependency-minimal systems software in Go alongside resilient AWS, Azure, and Linux Kubernetes fleets.',
     highlights: [
-      'Pure-Go static binaries (`rtx`, `geckoo`) & Unix socket IPC',
+      'Pure-Go & Rust static binaries (`geckoo`, `rpm2`, `rtx`) & Unix socket IPC',
       'Kubernetes (EKS / AKS / K3s), Docker, Helm, WireGuard',
       'SQLite WAL, PostgreSQL, Redis & systemd service design',
       'Signed Debian/Ubuntu APT packaging & release engineering',
     ],
     metricLabel: 'Primary Stack',
-    metricValue: 'Go • Python • Linux',
+    metricValue: 'Rust • Go • Python • Linux',
   },
   {
     id: 'ROBOTICS',
@@ -84,7 +84,7 @@ export const PROJECTS: ProjectItem[] = [
   {
     id: 'geckoo',
     title: 'geckoo',
-    category: 'Systems & Go',
+    category: 'Systems & Native',
     accent: 'emerald',
     summary:
       'Agentless infrastructure & thermal monitor running continuously as a systemd daemon with `/etc/geckoo/config.yml`, SQLite WAL, Unix socket IPC, and signed APT repo.',
@@ -107,9 +107,34 @@ export const PROJECTS: ProjectItem[] = [
     installCommand: 'curl -fsSL https://tushar-codespace.github.io/geckoo/install-apt.sh | sudo bash',
   },
   {
+    id: 'rpm2',
+    title: 'rpm2 (rpm)',
+    category: 'Systems & Native',
+    accent: 'amber',
+    summary:
+      'PM2-compatible Linux process manager in native Rust with split-brain Unix socket daemon, interactive ratatui monit TUI, default log rotation, and SQLite env store.',
+    fullDescription:
+      'Built in Rust with Tokio for Linux servers and industrial edge IPCs with zero runtime dependencies (no Node.js or Python needed to run the supervisor). Uses a single split-brain binary: short-lived CLI commands auto-spawn a detached `rpm __daemon` over `~/.rpm/rpm.sock` guarded by `flock`, managing child process trees via `setpgid`, automatic Node/Python `.venv` detection, built-in LogRotate, SQLite WAL env overrides, and signed Debian/Ubuntu APT packaging.',
+    tags: ['Rust', 'Tokio', 'ratatui TUI', 'SQLite WAL', 'Unix Socket', 'APT Packaging'],
+    features: [
+      'PM2-compatible lifecycle commands (`start`, `reload`, `scale`, `monit`, `save`, `resurrect`, `ecosystem.config.json`)',
+      'Built-in LogRotate on by default (`10 MB` + daily UTC rollover, `rpm logrotate` live tuning, optional gzip)',
+      'Per-instance SQLite WAL environment store (`rpm env`) editable via CLI or in-TUI modals',
+      'Distributed via GPG-signed GitHub Pages APT repository (`apt install rpm2`) for amd64 & arm64',
+    ],
+    architecture: ['CLI Client', '~/.rpm/rpm.sock', 'rpm __daemon (flock)', 'setpgid Supervisors', 'LogRotate + SQLite WAL'],
+    metrics: [
+      { label: 'Daemon RSS', value: '~3–8 MB' },
+      { label: 'Startup', value: '< 10 ms' },
+      { label: 'Delivery', value: 'Signed APT' },
+    ],
+    githubUrl: 'https://github.com/Tushar-CodeSpace/rpm2',
+    installCommand: 'curl -fsSL https://tushar-codespace.github.io/rpm2/install-apt.sh | sudo bash',
+  },
+  {
     id: 'rtx',
     title: 'rtx',
-    category: 'Systems & Go',
+    category: 'Systems & Native',
     accent: 'sky',
     summary:
       'Zero-dependency React-inspired declarative Terminal UI framework for Go featuring a keyed reconciler, hooks, flex layout solver, and diffed ANSI renderer.',
@@ -182,7 +207,7 @@ export const PROJECTS: ProjectItem[] = [
   {
     id: 'action-mesh',
     title: 'Action-Engine & MeshCore',
-    category: 'Systems & Go',
+    category: 'Systems & Native',
     accent: 'indigo',
     summary:
       'Event-driven automation runner (`Action-Engine`, Python) paired with peer-to-peer Go node coordination (`MeshCore`) and `HA_AGENT`.',
@@ -271,6 +296,7 @@ export const STACK_CATEGORIES: StackCategory[] = [
     title: 'Systems & Languages',
     subtitle: 'Compiled binaries, daemons & automation',
     items: [
+      { name: 'Rust (Tokio / ratatui / CLI)', level: 'Core' },
       { name: 'Go (CGO-Free / CLI / TUI)', level: 'Core' },
       { name: 'Python (Telemetry & Edge)', level: 'Core' },
       { name: 'Bash / POSIX Shell', level: 'Core' },

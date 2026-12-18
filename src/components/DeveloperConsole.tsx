@@ -7,7 +7,7 @@ interface LogLine {
   tone: 'cmd' | 'info' | 'ok' | 'warn';
 }
 
-const SHORTCUTS = ['whoami', 'scan', 'robotics', 'geckoo', 'rtx', 'projects', 'skills', 'contact', 'clear'];
+const SHORTCUTS = ['whoami', 'scan', 'robotics', 'geckoo', 'rpm2', 'rtx', 'projects', 'skills', 'contact', 'clear'];
 
 export const DeveloperConsole: React.FC = () => {
   const [input, setInput] = useState('');
@@ -41,7 +41,7 @@ export const DeveloperConsole: React.FC = () => {
 
     if (cmd === 'help') {
       next.push({
-        text: 'Commands: whoami | scan | robotics | geckoo | rtx | projects | skills | experience | contact | clear',
+        text: 'Commands: whoami | scan | robotics | geckoo | rpm2 | rtx | projects | skills | experience | contact | clear',
         tone: 'info',
       });
     } else if (cmd === 'whoami' || cmd === 'about') {
@@ -68,6 +68,15 @@ export const DeveloperConsole: React.FC = () => {
       });
       next.push({
         text: 'Install: curl -fsSL https://tushar-codespace.github.io/geckoo/install-apt.sh | sudo bash',
+        tone: 'info',
+      });
+    } else if (cmd === 'rpm2' || cmd === 'rpm') {
+      next.push({
+        text: 'rpm2 (rpm): PM2-compatible Rust process manager with ratatui TUI, default LogRotate, SQLite WAL env store & signed APT repo.',
+        tone: 'ok',
+      });
+      next.push({
+        text: 'Install: curl -fsSL https://tushar-codespace.github.io/rpm2/install-apt.sh | sudo bash',
         tone: 'info',
       });
     } else if (cmd === 'rtx') {
