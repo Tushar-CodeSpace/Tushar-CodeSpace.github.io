@@ -82,6 +82,69 @@
   animation: orbit-ccw 18s linear infinite;
 }
 
+@keyframes slide-in-next {
+  from {
+    opacity: 0;
+    transform: translateX(28px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes slide-in-prev {
+  from {
+    opacity: 0;
+    transform: translateX(-28px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes slider-progress {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+
+.slider-enter-next {
+  animation: slide-in-next 0.45s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.slider-enter-prev {
+  animation: slide-in-prev 0.45s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.slider-progress-fill {
+  transform-origin: left center;
+  animation-name: slider-progress;
+  animation-timing-function: linear;
+  animation-fill-mode: forwards;
+}
+
+.no-scrollbar {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .slider-enter-next,
+  .slider-enter-prev,
+  .slider-progress-fill {
+    animation: none;
+  }
+}
+
 @media print {
   .no-print {
     display: none !important;
