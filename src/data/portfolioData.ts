@@ -38,7 +38,7 @@ export const DISCIPLINES: DisciplineItem[] = [
     description:
       'Building lightweight, dependency-minimal systems software in Go alongside resilient AWS, Azure, and Linux Kubernetes fleets.',
     highlights: [
-      'Pure-Go & Rust static binaries (`geckoo`, `rpm2`, `rtx`) & Unix socket IPC',
+      'Pure-Go & Rust static binaries (`geckoo`, `rpm2`, `bluekee`, `rtx`) & Unix socket IPC',
       'Kubernetes (EKS / AKS / K3s), Docker, Helm, WireGuard',
       'SQLite WAL, PostgreSQL, Redis & systemd service design',
       'Signed Debian/Ubuntu APT packaging & release engineering',
@@ -130,6 +130,31 @@ export const PROJECTS: ProjectItem[] = [
     ],
     githubUrl: 'https://github.com/Tushar-CodeSpace/rpm2',
     installCommand: 'curl -fsSL https://tushar-codespace.github.io/rpm2/install-apt.sh | sudo bash',
+  },
+  {
+    id: 'bluekee',
+    title: 'bluekee',
+    category: 'Systems & Native',
+    accent: 'emerald',
+    summary:
+      'Pure-Rust, CPU-first local LLM runtime and Ollama drop-in replacement powered by Candle, featuring an 11 MB binary, layer-by-layer disk streaming, and MoE support.',
+    fullDescription:
+      'Engineered to run local GGUF language models cleanly on CPU-only and low-RAM laptops with zero C++/CMake build dependencies. Ships Ollama-compatible (`/api/*`) and OpenAI-compatible (`/v1/*`) HTTP APIs, Modelfile support, automatic read-only reuse of existing `~/.ollama/models` blobs, multi-turn KV-cache continuation (`ChatKvState`), a live `/proc/meminfo` planner (`bluekee doctor`), and AirLLM-style layer-by-layer disk streaming with scoped background prefetch so models larger than RAM still run without OOMing.',
+    tags: ['Rust', 'Candle', 'GGUF', 'Ollama API', 'OpenAI API', 'AVX2 / CPU'],
+    features: [
+      '11 MB pure-Rust binary (~236× smaller than Ollama snap) with 7.1 MB idle server RSS',
+      'Layer-by-layer disk streaming (`--streaming`) with LRU layer cache & scoped background prefetch',
+      'Multi-turn KV-cache continuation cutting Turn-2 prefill 6× on `qwen2.5:0.5b`',
+      'Drop-in Ollama & OpenAI REST APIs, Modelfiles, `bluekee doctor`, and `bluekee bench`',
+    ],
+    architecture: ['CLI / HTTP APIs', 'EngineManager (KV)', 'Memory Planner', 'Full-RAM / StreamingModel', 'ModelStore (GGUF)'],
+    metrics: [
+      { label: 'Binary Size', value: '11 MB' },
+      { label: 'Idle RSS', value: '7.1 MB' },
+      { label: '3B Stream RSS', value: '1.71 GB' },
+    ],
+    githubUrl: 'https://github.com/Tushar-CodeSpace/bluekee',
+    installCommand: 'cargo install --git https://github.com/Tushar-CodeSpace/bluekee.git',
   },
   {
     id: 'rtx',
