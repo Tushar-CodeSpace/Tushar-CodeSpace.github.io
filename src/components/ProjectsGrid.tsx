@@ -75,6 +75,21 @@ const BLADE_THEMES: Record<string, BladeTheme> = {
       { out: 'stream mode: 3b in 1.24 GB · zero C++ deps', tone: 'dim' },
     ],
   },
+  flamingoo: {
+    accentText: 'text-orange-400',
+    accentDot: 'bg-orange-400',
+    accentLine: 'bg-orange-400',
+    glowBg: 'radial-gradient(520px circle at 85% 15%, rgba(249,115,22,0.18), transparent 62%)',
+    activeBorder: 'border-orange-400/40',
+    badgeBg: 'bg-orange-500/10 border-orange-400/30 text-orange-300',
+    codeName: 'RUST · AXUM · CI/CD DAG',
+    terminalLines: [
+      { prompt: '$ curl -s localhost:8080/api/v1/healthz', out: '{"status":"ok","version":"0.1.2"}', tone: 'ok' },
+      { prompt: '$ flamingoo-cli validate ci.yml', out: 'valid: jobs=4 layers=3 · sqlite WAL queue', tone: 'dim' },
+      { out: 'vault: XChaCha20-Poly1305 · streaming redactor on', tone: 'accent' },
+      { out: 'ui: bundled /usr/share/flamingoo/ui · signed APT', tone: 'dim' },
+    ],
+  },
 };
 
 const FALLBACK_THEME: BladeTheme = BLADE_THEMES.bluekee;

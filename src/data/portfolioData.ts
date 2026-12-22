@@ -156,6 +156,31 @@ export const PROJECTS: ProjectItem[] = [
     githubUrl: 'https://github.com/Tushar-CodeSpace/bluekee',
     installCommand: 'curl -fsSL https://tushar-codespace.github.io/bluekee/install-apt.sh | sudo bash',
   },
+  {
+    id: 'flamingoo',
+    title: 'flamingoo',
+    category: 'Systems & Native',
+    accent: 'amber',
+    summary:
+      'Self-hosted, local-first CI/CD and automation server in Rust with YAML DAG pipelines, SQLite-backed queue, encrypted secrets, bundled React UI, and signed APT repo.',
+    fullDescription:
+      'Built in Rust with Axum, Tokio, and WAL-mode SQLite as a lightweight alternative to heavy CI/CD stacks on Linux hosts. Separates the controller daemon (`flamingood`, owning `master.key` and `flamingoo.db`) from outbound long-polling worker agents (`flamingoo-agent`), enforcing guarded state transitions, streaming secret redaction before disk/SSE log persistence, `XChaCha20-Poly1305` secrets at rest, and path-traversal guards on workspaces and tar artifacts.',
+    tags: ['Rust', 'Axum', 'SQLite WAL', 'YAML DAG', 'React UI', 'Signed APT'],
+    features: [
+      'Strict YAML pipeline validation (`deny_unknown_fields`), Kahn DAG layering, `if:` expressions, and job outputs',
+      'Separated controller (`flamingoo` UID) and worker (`flamingoo-worker` UID) daemons via outbound long-polling',
+      '`XChaCha20-Poly1305` encrypted secrets, Argon2id auth, CSRF guards, and streaming log redaction before persistence',
+      'Bundled React dashboard (`/usr/share/flamingoo/ui`) shipped inside a GPG-signed GitHub Pages APT repository',
+    ],
+    architecture: ['Web UI / CLI / HMAC', 'flamingood (Axum)', 'SQLite WAL Queue', 'Vault + NDJSON Logs', 'flamingoo-agent'],
+    metrics: [
+      { label: 'Queue Store', value: 'SQLite WAL' },
+      { label: 'Secrets', value: 'XChaCha20' },
+      { label: 'Delivery', value: 'Signed APT' },
+    ],
+    githubUrl: 'https://github.com/Tushar-CodeSpace/flamingoo',
+    installCommand: 'curl -fsSL https://tushar-codespace.github.io/flamingoo/install-apt.sh | sudo bash',
+  },
 ];
 
 export const EXPERIENCES: ExperienceItem[] = [
